@@ -1,8 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:product_listing/core/constant/appcolors.dart';
+import 'package:product_listing/home_screen/provider/home_provider.dart';
 import 'package:product_listing/home_screen/view/home_screen.dart';
+import 'package:provider/provider.dart';
 
 void main() {
-  runApp(const MyApp());
+ runApp(
+  MultiProvider(
+    providers: [
+      ChangeNotifierProvider(create: (_) => HomeProvider()),
+    ],
+    child:  MyApp(),
+  ),
+);
 }
 
 class MyApp extends StatelessWidget {
@@ -15,8 +25,8 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
-          seedColor: Color(0xFF2D7A4F),
-          primary: Color(0xFF2D7A4F),
+          seedColor: Appcolors.secondryclr,
+          primary: Appcolors.primaryclr,
         ),
         useMaterial3: true,
         fontFamily: 'Roboto',

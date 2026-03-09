@@ -1,3 +1,25 @@
+class PartnerProductVariantResponse {
+  final bool isSuccess;
+  final String message;
+  final List<PartnerProductVariantDetail> data;
+  
+  PartnerProductVariantResponse({
+    required this.isSuccess,
+    required this.message,
+    required this.data,
+  });
+
+  factory PartnerProductVariantResponse.fromJson(Map<String, dynamic> json) {
+    return PartnerProductVariantResponse(
+      isSuccess: json['IsSuccess'] ?? false,
+      message: json['Message'] ?? '',
+      data: (json['Data'] as List<dynamic>?)
+              ?.map((e) => PartnerProductVariantDetail.fromJson(e))
+              .toList() ??
+          [],
+    );
+  }
+}
 
 class PartnerProductVariantDetail {
   final String prdName;

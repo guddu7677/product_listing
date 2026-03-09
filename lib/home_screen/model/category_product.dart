@@ -1,3 +1,25 @@
+class CategoryProductResponse {
+  final bool isSuccess;
+  final String message;
+  final List<CategoryProduct> data;
+
+  CategoryProductResponse({
+    required this.isSuccess,
+    required this.message,
+    required this.data,
+  });
+
+  factory CategoryProductResponse.fromJson(Map<String, dynamic> json) {
+    return CategoryProductResponse(
+      isSuccess: json['IsSuccess'] ?? false,
+      message: json['Message'] ?? '',
+      data: (json['Data'] as List<dynamic>?)
+              ?.map((e) => CategoryProduct.fromJson(e))
+              .toList() ??
+          [],
+    );
+  }
+}
 
 class CategoryProduct {
   final String masterCatId;
